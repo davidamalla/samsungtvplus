@@ -12,10 +12,10 @@ import requests
 from io import BytesIO
 
 # Configuración con las URLs reales de datos
-APP_URL = 'https://mjh.nz'
-EPG_URL = 'https://mjh.nz{region}.xml.gz'
-PLAYBACK_URL = 'https://jmp2.uk{slug}'
-TIMEOUT = (15, 45)
+APP_URL = 'https://i.mjh.nz/SamsungTVPlus/.channels.json.gz'
+EPG_URL = 'https://i.mjh.nz/SamsungTVPlus/{region}.xml.gz'
+PLAYBACK_URL = 'https://jmp2.uk/{slug}'
+TIMEOUT = (10, 30)  # connect, read timeouts
 OUTPUT_DIR = 'output'
 PLAYLIST_FILE = 'samsung_tvplus_es.m3u'
 EPG_FILE = 'samsung_tvplus_es.xml'

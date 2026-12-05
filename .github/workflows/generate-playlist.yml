@@ -2,14 +2,18 @@ name: Generate Samsung TV Plus Playlist
 
 on:
   schedule:
-    # Run daily at midnight UTC
+    # Se ejecuta diariamente a medianoche UTC (01:00 o 02:00 en España)
     - cron: '0 0 * * *'
-  workflow_dispatch:  # Allow manual triggering
+  workflow_dispatch:  # Permite ejecución manual
   push:
     branches: [ main ]
     paths: 
       - 'generate_samsung_tvplus.py'
       - '.github/workflows/generate-playlist.yml'
+
+# Permiso necesario para que GitHub pueda guardar los archivos generados
+permissions:
+  contents: write
 
 jobs:
   generate:
@@ -32,12 +36,12 @@ jobs:
     - name: Generate playlist and EPG files
       run: python generate_samsung_tvplus.py
       env:
-        # Configuration via environment variables
-        REGIONS: 'all'  # Change to specific regions like 'us,uk,ca' if needed
-        GROUPS: ''      # Leave empty for all groups, or specify like 'News,Sports'
+        # Configuración para España
+        REGIONS: 'es'
+        GROUPS: ''      # Vacío para todas las categorías (o filtra ej: 'Noticias,Deportes')
         INCLUDE_DRM: 'true'
         START_CHNO: '1'
-        SORT_BY: 'chno'  # 'chno' or 'name'
+        SORT_BY: 'chno'  # 'chno' (por número de canal) o 'name' (alfabético)
         
     - name: Check if files were generated
       run: |
@@ -51,11 +55,11 @@ jobs:
         git config --local user.name "GitHub Action"
         git add output/
         
-        # Check if there are changes to commit
+        # Comprueba si hay cambios antes de subir
         if git diff --staged --quiet; then
           echo "No changes to commit"
         else
-          git commit -m "Update Samsung TV Plus playlist and EPG - $(date -u '+%Y-%m-%d %H:%M:%S') UTC"
+          git commit -m "Update Samsung TV Plus playlist and EPG (ES) - $(date -u '+%Y-%m-%d %H:%M:%S') UTC"
           git push
         fi
       env:

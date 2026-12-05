@@ -24,9 +24,10 @@ jobs:
       uses: actions/checkout@v4
       
     - name: Set up Python
-      uses: actions/setup-python@v4
+      uses: actions/setup-python@v5
       with:
         python-version: '3.11'
+        cache: 'pip' # Acelera futuras ejecuciones guardando en caché pip
         
     - name: Install dependencies
       run: |
@@ -68,6 +69,8 @@ jobs:
     - name: Upload artifacts
       uses: actions/upload-artifact@v4
       with:
-        name: samsung-tvplus-files
-        path: output/
-        retention-days: 30
+        name: samsung-tvplus-playlist-es
+        path: |
+          output/samsung_tvplus.m3u
+          output/samsung_tvplus.xml
+        retention-days: 7

@@ -47,8 +47,8 @@ jobs:
     - name: Check if files were generated
       run: |
         ls -la output/
-        echo "Playlist file size: $(wc -l < output/samsung_tvplus.m3u) lines"
-        echo "EPG file size: $(wc -c < output/samsung_tvplus.xml) bytes"
+        echo "Playlist file size: $(wc -l < output/samsung_tvplus_es.m3u) lines"
+        echo "EPG file size: $(wc -c < output/samsung_tvplus_es.xml) bytes"
         
     - name: Commit and push changes
       run: |
@@ -71,6 +71,6 @@ jobs:
       with:
         name: samsung-tvplus-playlist-es
         path: |
-          output/samsung_tvplus.m3u
-          output/samsung_tvplus.xml
+          output/samsung_tvplus_es.m3u
+          output/samsung_tvplus_es.xml
         retention-days: 7

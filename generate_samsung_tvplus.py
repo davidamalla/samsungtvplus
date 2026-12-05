@@ -5,16 +5,17 @@ Genera los archivos estáticos .m3u y .xml de España para TiviMate
 """
 
 import os
+import sys
 import json
 import gzip
 import requests
 from io import BytesIO
 
-# Configuración
+# Configuración con las URLs reales de datos
 APP_URL = 'https://mjh.nz'
 EPG_URL = 'https://mjh.nz{region}.xml.gz'
 PLAYBACK_URL = 'https://jmp2.uk{slug}'
-TIMEOUT = (10, 30)
+TIMEOUT = (15, 45)
 OUTPUT_DIR = 'output'
 PLAYLIST_FILE = 'samsung_tvplus_es.m3u'
 EPG_FILE = 'samsung_tvplus_es.xml'
@@ -62,7 +63,10 @@ def generate_m3u_playlist(data, channels):
         name = channel['name']
         logo = channel.get('logo', '')
         group = channel.get('group', 'General')
-        url = PLAYBACK_URL.format(slug=data['slug'].format(id=channel_id))
+        
+        # Limpia barras iniciales del slug por seguridad
+        slug = data['slug'].format(id=channel_id).lstrip('/')
+        url = PLAYBACK_URL.format(slug=slug)
         
         if channel.get('license_url'):
             name = f"{name} [DRM]"
@@ -106,7 +110,7 @@ def main():
         
         if REGION not in data.get('regions', {}):
             print(f"Error: No se encontró la región '{REGION}'.")
-            return
+            sys.exit(1)
             
         channels = data['regions'][REGION].get('channels', {})
         print(f"Canales encontrados en España: {len(channels)}")
@@ -119,6 +123,7 @@ def main():
         
     except Exception as e:
         print(f"Error durante la ejecución: {e}")
+        sys.exit(1)
 
 if __name__ == '__main__':
     main()
